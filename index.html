@@ -55,9 +55,10 @@ renderAll();
 // Automatically check GitHub Pages for new versions.
 if ('serviceWorker' in navigator) {
   let hadController = !!navigator.serviceWorker.controller;
+  let updateReloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !sessionStorage.getItem('fc24-update-reloaded')) {
-      sessionStorage.setItem('fc24-update-reloaded', '1');
+    if (hadController && !updateReloaded) {
+      updateReloaded = true;
       location.reload();
     }
     hadController = true;
